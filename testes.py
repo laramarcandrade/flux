@@ -12,7 +12,6 @@ def conferir(caso, entrada, esperado, obtido):
         print(f"    obtido:   {obtido}")
 
 
-# MESA DISPONIVEL PARA VENDA AQUI
 vendas_a = [
     {"pedido": 12, "status": "ativa"},
     {"pedido": 5, "status": "cancelada"},
@@ -31,9 +30,11 @@ conferir("limite: mesa ativa que não é a primeira da lista",
 
 # GERAR CODIGO AQUI
 conferir("normal: 4º ingresso da mesa 12",
-         "mesa 12, posição 4", "M12-04", gerar_codigo(12, 4))
+         "mesa 12, posição 4", "M12-04", gerar_codigo("MESA", 12, 4))
 conferir("limite: posição com dois dígitos",
-         "mesa 5, posição 10", "M5-10", gerar_codigo(5, 10))
+         "mesa 5, posição 10", "M5-10", gerar_codigo("MESA", 5, 10))
+conferir("normal: 1º ingresso no modo INGRESSO",
+         "pedido 12, posição 1", "I12-01", gerar_codigo("INGRESSO", 12, 1))
 
 # REGISTRO DE VENDA
 vendas = []
