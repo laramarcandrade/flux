@@ -28,7 +28,7 @@ vendas_b = [
 conferir("limite: mesa ativa que não é a primeira da lista",
          "mesa 5", False, pedido_disponivel(vendas_b, 5))
 
-# GERAR CODIGO AQUI
+# GERAR CODIGO
 conferir("normal: 4º ingresso da mesa 12",
          "mesa 12, posição 4", "M12-04", gerar_codigo("MESA", 12, 4))
 conferir("limite: posição com dois dígitos",
@@ -60,7 +60,7 @@ conferir("limite: espaços das pontas removidos do nome",
          "titular '  Sheldon Cooper  '", "Sheldon Cooper",
          vendas[2]["ingressos"][0]["titular"])
 
-# CONFIRMAR SE PAGOU
+# CONFIRMAR PAGAMENTO
 vendas_pagamento = []
 registrar_venda(vendas_pagamento, 20, "Daenerys Targaryen", "Empresa A",
                 ["Daenerys Targaryen", "Jon Snow"])
@@ -128,8 +128,8 @@ conferir("inválido: reembolsar mesa cancelada que não foi paga",
 vendas_l = []
 registrar_venda(vendas_l, 50, "Frodo", "Empresa A", ["Frodo"])
 confirmar_pagamento(vendas_l, 50)
-cancelar_pedido(vendas_l, 50)                       # venda antiga: reembolso pendente
-registrar_venda(vendas_l, 50, "Ayrton Senna", "Empresa B", ["Ayrton Senna"])   # revenda
+cancelar_pedido(vendas_l, 50)                    
+registrar_venda(vendas_l, 50, "Ayrton Senna", "Empresa B", ["Ayrton Senna"]) 
 
 conferir("limite: reembolso de mesa já revendida",
          "mesa 50", (True, "Reembolso registrado."), registrar_reembolso(vendas_l, 50))
