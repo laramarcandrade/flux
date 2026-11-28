@@ -78,11 +78,16 @@ corrompido_teste.json), que podem ser apagados depois.
 --------------------------------------------------------------------------------
 6.1. Compre a mesa 5, com comprador, empresa e os nomes dos 4 titulares (Enter usa o
      nome do comprador);
+     
 6.2. Confirme o pagamento da mesa 5;
+
 6.3. Tente comprar a mesa 5 de novo: o programa responde "Mesa já vendida.";
+
 6.4. Na portaria, ao digitar M5-01, aparecerá: "Entrada liberada: [Nome do titular], mas, 
      ao digitar M5-01 outra vez, aparecerá "Ingresso já utilizado.";
+     
 6.5. Ao tentar cancelar a mesa 5: o programa irá recusar, porque um ingresso já foi usado;
+
 6.6. Compre e pague a mesa 6, cancele-a e registre o reembolso. Na portaria, M6-01
    responde "Ingresso cancelado.".
 
