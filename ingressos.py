@@ -45,7 +45,7 @@ def registrar_venda(vendas, numero_pedido, comprador, empresa, titulares, tipo="
     for nome in titulares:
         ingressos.append({
             "titular": nome.strip(),
-            "codigo": gerar_codigo(tipo, numero_pedido, posicao), # <-- AQUI! Adicione "tipo," antes de numero_pedido
+            "codigo": gerar_codigo(tipo, numero_pedido, posicao),
             "status": "nao_utilizado",
         })
         posicao += 1
