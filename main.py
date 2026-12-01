@@ -6,6 +6,7 @@ from ingressos import (pedido_disponivel, registrar_venda, confirmar_pagamento,
 INGRESSOS_POR_MESA = 4
 
 
+# modifica a mensagem padrao de mesa para ingresso (pedido)
 def texto_do_modo(mensagem, tipo_evento):
     if tipo_evento == "MESA":
         return mensagem
@@ -22,6 +23,7 @@ def texto_do_modo(mensagem, tipo_evento):
     return mensagem
 
 
+# valida um numero inserido
 def ler_numero(rotulo):
     try:
         numero = int(input(f"Número {rotulo}: "))
@@ -34,6 +36,7 @@ def ler_numero(rotulo):
         return None
 
 
+# mesma coisa do de cima so que para validar quantidade de ingresso
 def ler_quantidade():
     try:
         qtd = int(input("Quantidade de ingressos: "))
@@ -46,6 +49,7 @@ def ler_quantidade():
         return None
 
 
+# gerencia toda nova compra 
 def realizar_venda(vendas, tipo_evento, nome_evento, arquivo):
     if tipo_evento == "MESA":
         numero = ler_numero("da mesa")
@@ -89,6 +93,7 @@ def realizar_venda(vendas, tipo_evento, nome_evento, arquivo):
             print(emitir_ingresso(venda, ingresso, nome_evento, tipo_evento))
 
 
+# historico de todas as vendas registradas
 def listar_vendas(vendas, tipo_evento):
     if len(vendas) == 0:
         print("\nNenhuma venda registrada.")
@@ -103,6 +108,7 @@ def listar_vendas(vendas, tipo_evento):
             print(f"  - [{ing['codigo']}] {ing['titular']} -> {ing['status']}")
 
 
+# interface interativa 
 def main():
     nome_evento = input("Nome do evento: ").strip()
     while nome_evento == "":
